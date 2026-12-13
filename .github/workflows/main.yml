@@ -8,14 +8,16 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
-          java-version: '11'
+          java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.19.6'
+          flutter-version: '3.22.3'
           channel: 'stable'
+      - run: sed -i 's/1\.4\.[0-9]*/1.8.22/g; s/"1\.4"/"1.8"/g; s/'\''1\.4'\''/'\''1.8'\''/g' android/build.gradle android/app/build.gradle || true
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: contro-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
